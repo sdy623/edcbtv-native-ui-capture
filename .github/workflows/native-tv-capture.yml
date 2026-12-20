@@ -1,0 +1,41 @@
+name: EDCBTV native tvOS capture
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+concurrency:
+  group: native-tv-capture
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: xcode-27
+    timeout-minutes: 20
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+      UPSTREAM_REV: ddca6369437bb00cad2c6f1bfa72003d80fc208b
+    steps:
+      - name: Read capture tooling
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Read pinned EDCBTV sources and subtitle package
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: hegun/EDCBTV
+          ref: ${{ env.UPSTREAM_REV }}
+          path: upstream
+          submodules: true
+          persist-credentials: false
+      - name: Build unsigned app and capture native UI
+        run: bash capture/native-tv.sh "$GITHUB_WORKSPACE/upstream" "$RUNNER_TEMP/edcbtv-capture"
+      - name: Upload native PNGs and build receipt
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: edcbtv-native-tvOS-27.2
+          path: ${{ runner.temp }}/edcbtv-capture/
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
