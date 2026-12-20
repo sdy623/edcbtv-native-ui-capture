@@ -1,2 +1,3 @@
-# edcbtv-native-ui-capture
-Independent EDCBTV native Apple TV UI screenshots using synthetic EPG fixtures
+# EDCBTV native UI capture
+Independent visual research for the open-source [EDCBTV](https://github.com/hegun/EDCBTV). The manual workflow builds pinned MIT-licensed upstream source in the Apple TV simulator and uploads original native screenshots for setup, channels, and program guide. All channel names and programme descriptions are synthetic. No receiver or streaming server is required.
+No private project source, personal information, broadcast recordings, or credentials are included. The upstream license and third-party notices accompany each capture.
